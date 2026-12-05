@@ -21,7 +21,7 @@ Static website for Mirror Balance, hosted on GitHub Pages.
    - A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    - CNAME record for `www`: `<your-github-username>.github.io`
 4. Once the certificate is ready, tick "Enforce HTTPS" in Settings > Pages.
-5. Add the domain to Google Search Console and submit `sitemap.xml`.
+5. Google Search Console: add a Domain property for mirrorbalance.com, verify it with the TXT record on Aruba, then submit `https://mirrorbalance.com/sitemap.xml`.
 
 ## Editing text
 

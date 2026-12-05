@@ -1,0 +1,24 @@
+# Mirror Balance
+
+> Mirror Balance provides fixed-price intercompany reconciliation for international corporate groups with roughly 5 to 30 legal entities. Based in Italy, working across the world, in English and Italian. All work is performed on exports supplied by the client (trial balances and intercompany ledgers); no access to client systems is required.
+
+## Services
+- Intercompany Health Check: five-day diagnostic. Pair-by-pair matching of all intercompany balances, ageing and root-cause analysis of differences, written report with a prioritised fix plan.
+- Backlog Clean-Up: resolution of historical intercompany differences, correcting journal entries per entity, reconciliation pack and executive summary for auditors. Scoped after the Health Check.
+- Close as a Service: monthly intercompany matching, follow-up with entities and a difference report before consolidation. Fixed monthly fee.
+- Intercompany Policy & Procedure: intercompany policy, close calendar and responsibilities, templates for balance confirmations and disputes.
+
+## What clients receive
+- Reconciliation pack (pair-by-pair workbook with every difference, its age and cause)
+- Correcting journal entries per entity, ready to post
+- Root-cause analysis
+- Executive summary for the CFO and auditors
+- Prevention plan (cut-off calendar, owners, rules)
+
+## Who it is for
+Finance leaders (CFO, Group Financial Controller, Group Accounting Director) in groups that are too large to reconcile intercompany on a spreadsheet but do not have a dedicated consolidation team, including groups after acquisitions or during ERP migrations.
+
+## Contact
+- Website: https://mirrorbalance.com/ (Italian: https://mirrorbalance.com/it/)
+- Email: hello@mirrorbalance.com
+- LinkedIn: https://www.linkedin.com/company/mirror-balance/
