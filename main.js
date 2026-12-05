@@ -86,6 +86,18 @@
     missing: 'Please fill in your name and a valid work email.',
     opened: 'Your email app should now be open. If nothing happened, write to us at '
   };
+  // Live state: a field turns green once correctly filled
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  form.querySelectorAll('input, textarea').forEach(function(el){
+    var check = function(){
+      var val = el.value.trim();
+      var ok = el.type === 'email' ? emailRe.test(val) : val.length > 0;
+      el.classList.toggle('valid', ok);
+      if (ok) el.classList.remove('invalid');
+    };
+    el.addEventListener('input', check);
+    el.addEventListener('blur', check);
+  });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var v = function(id){ return (form.querySelector('#' + id).value || '').trim(); };
