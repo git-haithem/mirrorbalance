@@ -68,56 +68,61 @@
   reduce ? reset() : run();
 })();
 
-// Contact form: validates, then opens the visitor's email app with everything pre-filled
+// Contact form: validates, then sends to Formspree without leaving the page
 (function(){
   var form = document.getElementById('contact-form');
   if (!form) return;
-  var TO = 'hello@mirrorbalance.com';
   var it = document.documentElement.lang === 'it';
   var msg = form.querySelector('.form-msg');
+  var btn = form.querySelector('button[type="submit"]');
   var t = it ? {
-    name: 'Nome', email: 'Email', company: 'Azienda / Gruppo', entities: 'Numero di società', message: 'Messaggio',
-    subject: 'Richiesta Health Check', from: 'da',
-    missing: 'Compila nome ed email aziendale valida.',
-    opened: 'Abbiamo aperto il tuo programma di posta. Se non si è aperto nulla, scrivici a '
+    missing: 'Compila i campi obbligatori con un\'email aziendale valida.',
+    sending: 'Invio in corso...',
+    ok: 'Grazie, richiesta ricevuta. Ti risponderemo a breve.',
+    err: 'Invio non riuscito. Scrivici a '
   } : {
-    name: 'Name', email: 'Email', company: 'Company / Group', entities: 'Number of entities', message: 'Message',
-    subject: 'Health Check request', from: 'from',
-    missing: 'Please fill in your name and a valid work email.',
-    opened: 'Your email app should now be open. If nothing happened, write to us at '
+    missing: 'Please fill in the required fields with a valid work email.',
+    sending: 'Sending...',
+    ok: 'Thank you, your request has been received. We will get back to you shortly.',
+    err: 'Something went wrong. Please write to us at '
   };
-  // Live state: a field turns green once correctly filled
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  form.querySelectorAll('input, textarea').forEach(function(el){
+  function valid(el){
+    var v = (el.value || '').trim();
+    if (el.type === 'email') return emailRe.test(v);
+    return v.length > 0;
+  }
+  form.querySelectorAll('input:not([type=hidden]), textarea, select').forEach(function(el){
     var check = function(){
-      var val = el.value.trim();
-      var ok = el.type === 'email' ? emailRe.test(val) : val.length > 0;
+      var ok = valid(el);
       el.classList.toggle('valid', ok);
       if (ok) el.classList.remove('invalid');
     };
     el.addEventListener('input', check);
+    el.addEventListener('change', check);
     el.addEventListener('blur', check);
   });
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var v = function(id){ return (form.querySelector('#' + id).value || '').trim(); };
-    var name = v('name'), email = v('email'), company = v('company'), entities = v('entities'), message = v('msg');
-    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    form.querySelector('#name').classList.toggle('invalid', !name);
-    form.querySelector('#email').classList.toggle('invalid', !okEmail);
-    if (!name || !okEmail) { msg.className = 'form-msg err'; msg.textContent = t.missing; return; }
-    var subject = t.subject + (company ? ' - ' + company : ' ' + t.from + ' ' + name);
-    var body = [
-      t.name + ': ' + name,
-      t.email + ': ' + email,
-      t.company + ': ' + (company || '-'),
-      t.entities + ': ' + entities,
-      '',
-      t.message + ':',
-      message || '-'
-    ].join('\n');
-    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    msg.className = 'form-msg';
-    msg.innerHTML = t.opened + '<a href="mailto:' + TO + '">' + TO + '</a>.';
+    var bad = false;
+    form.querySelectorAll('[required]').forEach(function(el){
+      var ok = valid(el);
+      el.classList.toggle('invalid', !ok);
+      if (!ok) bad = true;
+    });
+    if (bad) { msg.className = 'form-msg err'; msg.textContent = t.missing; return; }
+    btn.disabled = true; msg.className = 'form-msg'; msg.textContent = t.sending;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function(r){
+        if (!r.ok) throw new Error('status ' + r.status);
+        form.reset();
+        form.querySelectorAll('.valid').forEach(function(el){ el.classList.remove('valid'); });
+        msg.className = 'form-msg ok'; msg.textContent = t.ok;
+      })
+      .catch(function(){
+        msg.className = 'form-msg err';
+        msg.innerHTML = t.err + '<a href="mailto:hello@mirrorbalance.com">hello@mirrorbalance.com</a>.';
+      })
+      .finally(function(){ btn.disabled = false; });
   });
 })();

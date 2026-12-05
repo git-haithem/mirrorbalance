@@ -15,7 +15,7 @@ Static website for Mirror Balance, hosted on GitHub Pages.
 
 ## Before going live
 
-1. The contact form opens the visitor's email app (mailto) addressed to hello@mirrorbalance.com. To change the address, edit `TO` in `main.js`.
+1. The contact form posts to Formspree (form ID mpprzpbd). To change it, edit the form `action` in `index.html` and `it/index.html`.
 2. Repository Settings > Pages: deploy from branch `main`, folder `/ (root)`.
 3. At the domain registrar, point mirrorbalance.com to GitHub Pages:
    - A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
